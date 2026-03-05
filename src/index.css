@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-dark-900 text-slate-100 font-sans antialiased;
+    background-color: #060b15;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0f172a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4f46e5;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm transition-all duration-200 shadow-glow-sm hover:shadow-glow hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-brand-500/50 text-slate-300 hover:text-white font-semibold text-sm transition-all duration-200;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 font-medium text-sm transition-all duration-200;
+  }
+  .card {
+    @apply bg-slate-900/60 border border-white/5 rounded-2xl backdrop-blur-sm;
+  }
+  .card-hover {
+    @apply card hover:border-brand-500/30 hover:shadow-card-hover transition-all duration-300 hover:-translate-y-0.5;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500/50 transition-all duration-200 text-sm;
+  }
+  .label {
+    @apply block text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-brand {
+    @apply badge bg-brand-500/20 text-brand-300;
+  }
+  .badge-green {
+    @apply badge bg-emerald-500/20 text-emerald-300;
+  }
+  .badge-yellow {
+    @apply badge bg-amber-500/20 text-amber-300;
+  }
+  .badge-red {
+    @apply badge bg-red-500/20 text-red-300;
+  }
+  .badge-slate {
+    @apply badge bg-slate-700 text-slate-300;
+  }
+  .stat-card {
+    @apply card p-5 flex flex-col gap-2;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 font-medium text-sm transition-all duration-150 cursor-pointer;
+  }
+  .nav-link-active {
+    @apply nav-link bg-brand-600/20 text-brand-300 border border-brand-500/20;
+  }
+  .section-title {
+    @apply text-xl font-bold text-white;
+  }
+  .section-subtitle {
+    @apply text-slate-400 text-sm;
+  }
+  .glass-panel {
+    @apply bg-slate-900/80 border border-white/5 backdrop-blur-xl rounded-2xl;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-400 to-accent-400 bg-clip-text text-transparent;
+  }
+  .divider {
+    @apply border-t border-white/5;
+  }
+  .shimmer-bg {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+  .progress-bar {
+    @apply h-1.5 rounded-full bg-slate-800 overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-brand-600 to-brand-400 transition-all duration-700;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hidden {
+    scrollbar-width: none;
+  }
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
